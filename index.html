@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crazy Bite | Restaurant & Rooms | Nakodar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css"/>
+    <style>
+        :root {
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+        body { font-family: var(--font-body); }
+        .font-display { font-family: var(--font-display); }
+        .glass {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .text-shadow { text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+        @keyframes float {
+            0%,100% { transform: translateY(0) }
+            50% { transform: translateY(-10px) }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 999px; }
+        .menu-card:hover .menu-img { transform: scale(1.1) rotate(1deg); }
+    </style>
+</head>
+<body class="bg-[#0b0b0f] text-zinc-200 antialiased selection:bg-orange-500/30">
+
+    <!-- Top Bar -->
+    <div class="w-full bg-gradient-to-r from-orange-600 to-amber-500 text-black text-sm">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-flex items-center gap-1.5 font-medium"><i class="ri-map-pin-2-fill"></i> Kapurthala Rd, Nakodar, Punjab 144040</span>
+                <span class="inline-flex items-center gap-1.5 font-semibold bg-black/10 px-2 py-0.5 rounded-full"><i class="ri-restaurant-2-fill"></i> All You Can Eat</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+919914462959" class="hover:underline font-medium flex items-center gap-1"><i class="ri-phone-fill"></i> 099144 62959</a>
+                <a href="https://wa.me/919914462959" target="_blank" class="hidden sm:inline-flex items-center gap-1 font-semibold hover:underline"><i class="ri-whatsapp-fill"></i> WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0f]/80 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-lg shadow-orange-500/25">
+                        <i class="ri-fire-fill text-2xl text-black"></i>
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl leading-none tracking-tight">Crazy Bite</div>
+                        <div class="text-[11px] uppercase tracking-[0.2em] text-orange-400 font-semibold">Restaurant • Rooms</div>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 text-sm">
+                    <a href="#menu" class="hover:text-orange-400 transition">Menu</a>
+                    <a href="#rooms" class="hover:text-orange-400 transition">Rooms</a>
+                    <a href="#about" class="hover:text-orange-400 transition">About</a>
+                    <a href="#reviews" class="hover:text-orange-400 transition">Reviews</a>
+                    <a href="#visit" class="hover:text-orange-400 transition">Visit</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button id="themeToggle" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition">
+                        <i class="ri-sun-line text-lg"></i>
+                    </button>
+                    <a href="#book" class="hidden sm:inline-flex items-center gap-2 bg-white text-black font-semibold px-5 h-11 rounded-xl hover:translate-y-[-1px] active:translate-y-[0px] transition shadow-lg shadow-white/10">
+                        <i class="ri-calendar-check-fill"></i> Book Table
+                    </a>
+                    <button id="mobileMenuBtn" class="lg:hidden w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                        <i class="ri-menu-3-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden border-t border-white/10">
+            <div class="px-4 py-4 space-y-1 bg-[#0b0b0f]">
+                <a href="#menu" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Menu</a>
+                <a href="#rooms" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Rooms</a>
+                <a href="#about" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">About</a>
+                <a href="#reviews" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Reviews</a>
+                <a href="#visit" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Visit</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop" alt="Restaurant interior" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0f] via-[#0b0b0f]/70 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b0b0f] via-transparent to-[#0b0b0f]/60"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                        OPEN NOW • Always offers All You Can Eat
+                    </div>
+                    <h1 class="font-display text-5xl lg:text-7xl font-bold leading-[1.05] text-white text-shadow">
+                        Crazy Good Food.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Cozy Rooms.</span>
+                    </h1>
+                    <p class="mt-6 text-lg text-zinc-300 max-w-xl leading-relaxed">
+                        Family restaurant in Nakodar serving quality vegetarian cuisine, unlimited thalis, and comfortable stay rooms. ₹1–200 per person. Group-friendly, quick service, pure veg.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <a href="#menu" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-black font-bold px-7 h-14 rounded-2xl shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 transition">
+                            <i class="ri-restaurant-fill text-xl"></i> View Menu
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=4FGC%2BXXJ%2C+Kapurthala+Rd%2C+Amardas+Colony%2C+Nakodar%2C+Punjab+144040" target="_blank" class="inline-flex items-center gap-2 h-14 px-7 rounded-2xl border border-white/15 hover:border-white/30 bg-white/5 hover:bg-white/10 font-semibold transition">
+                            <i class="ri-route-fill"></i> Get Directions
+                        </a>
+                    </div>
+
+                    <div class="mt-10 flex items-center gap-6">
+                        <div class="flex items-center gap-3">
+                            <div class="flex -space-x-2">
+                                <img class="w-9 h-9 rounded-full border-2 border-[#0b0b0f] object-cover" src="https://i.pravatar.cc/40?img=11" alt="">
+                                <img class="w-9 h-9 rounded-full border-2 border-[#0b0b0f] object-cover" src="https://i.pravatar.cc/40?img=32" alt="">
+                                <img class="w-9 h-9 rounded-full border-2 border-[#0b0b0f] object-cover" src="https://i.pravatar.cc/40?img=5" alt="">
+                            </div>
+                            <div class="text-sm leading-tight">
+                                <div class="font-semibold text-white">3.2 ★ Google</div>
+                                <div class="text-zinc-400">33 reviews</div>
+                            </div>
+                        </div>
+                        <div class="h-10 w-px bg-white/10"></div>
+                        <div class="text-sm">
+                            <div class="font-semibold text-white">₹1–200 per person</div>
+                            <div class="text-zinc-400">Reported by 5 people</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Card -->
+                <div class="relative lg:ml-auto">
+                    <div class="relative rounded-[2rem] overflow-hidden border border-white/10 bg-gradient-to-b from-zinc-900/80 to-zinc-900/40 glass shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" class="w-full h-[420px] object-cover opacity-90" alt="Food platter">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute top-4 left-4 right-4 flex justify-between">
+                            <span class="px-3 py-1.5 rounded-full bg-black/60 glass text-xs font-bold tracking-wide border border-white/10">PURE VEG • FAMILY</span>
+                            <span class="px-3 py-1.5 rounded-full bg-emerald-500/90 text-black text-xs font-bold">OPEN</span>
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-3xl text-white mb-2">Unlimited Thali Today</h3>
+                            <p class="text-zinc-300 text-sm mb-4">Dal, Sabzi, Roti, Rice, Salad, Pickle & Sweet. All you can eat.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="text-2xl font-bold text-amber-300">₹149 <span class="text-sm font-medium text-zinc-400 line-through">₹199</span></div>
+                                <a href="#book" class="px-4 py-2 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Reserve Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-8 -left-8 hidden lg:block animate-float">
+                        <div class="bg-[#0b0b0f] border border-orange-500/30 rounded-2xl px-5 py-4 shadow-2xl">
+                            <div class="text-xs uppercase tracking-wider text-orange-400 font-bold">Sunday Special</div>
+                            <div class="font-display text-xl text-white">Open 24 Hours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Stats -->
+    <section class="border-y border-white/10 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="text-4xl font-display text-white">33+</div>
+                <div class="text-sm text-zinc-400 mt-1">Google Reviews</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-display text-white">9AM-9PM</div>
+                <div class="text-sm text-zinc-400 mt-1">Daily (Sun 24H)</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-display text-white">₹1-200</div>
+                <div class="text-sm text-zinc-400 mt-1">Per Person</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-display text-white">Rooms</div>
+                <div class="text-sm text-zinc-400 mt-1">Stay Available</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="max-w-7xl mx-auto px-6 lg:px-8 py-24">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <div>
+                <div class="text-orange-400 font-semibold tracking-widest text-xs uppercase mb-3">Our Menu</div>
+                <h2 class="font-display text-4xl lg:text-5xl text-white">Small Plates, Big Flavour</h2>
+                <p class="text-zinc-400 mt-3 max-w-xl">Pure veg classics, street food favourites, Chinese, South Indian & unlimited thalis. All you can eat, everyday.</p>
+            </div>
+            <div class="flex items-center gap-2 p-1 rounded-2xl bg-white/5 border border-white/10">
+                <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-white text-black font-semibold text-sm">All</button>
+                <button data-filter="thali" class="filter-btn px-4 py-2 rounded-xl hover:bg-white/10 text-sm font-medium">Thali</button>
+                <button data-filter="street" class="filter-btn px-4 py-2 rounded-xl hover:bg-white/10 text-sm font-medium">Street</button>
+                <button data-filter="chinese" class="filter-btn px-4 py-2 rounded-xl hover:bg-white/10 text-sm font-medium">Chinese</button>
+            </div>
+        </div>
+
+        <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards injected by JS -->
+        </div>
+
+        <div class="mt-12 text-center">
+            <a href="https://wa.me/919914462959?text=Hi%20Crazy%20Bite%2C%20please%20send%20full%20menu" target="_blank" class="inline-flex items-center gap-2 text-orange-300 hover:text-orange-200 font-semibold">
+                <i class="ri-whatsapp-line"></i> Get full menu on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms" class="relative py-24 border-t border-white/10">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image:radial-gradient(#fff 1px,transparent 1px);background-size:24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop" class="rounded-3xl h-64 w-full object-cover border border-white/10" alt="">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" class="rounded-3xl h-64 w-full object-cover border border-white/10 mt-8" alt="">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=800&auto=format&fit=crop" class="rounded-3xl h-64 w-full object-cover border border-white/10 -mt-8" alt="">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop" class="rounded-3xl h-64 w-full object-cover border border-white/10" alt="">
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="text-orange-400 font-semibold tracking-widest text-xs uppercase mb-3">Stay With Us</div>
+                    <h2 class="font-display text-4xl lg:text-5xl text-white leading-tight">Clean, Comfortable Rooms in Nakodar</h2>
+                    <p class="text-zinc-300 mt-4 leading-relaxed">Traveling through Punjab? Crazy Bite offers budget-friendly rooms right above the restaurant. Perfect for families, solo travelers, and groups. 24/7 check-in on Sundays.</p>
+                    
+                    <ul class="mt-8 space-y-3 text-sm">
+                        <li class="flex items-center gap-3"><i class="ri-check-line text-emerald-400 text-xl"></i> Attached bathroom & hot water</li>
+                        <li class="flex items-center gap-3"><i class="ri-check-line text-emerald-400 text-xl"></i> In-room dining from restaurant menu</li>
+                        <li class="flex items-center gap-3"><i class="ri-check-line text-emerald-400 text-xl"></i> Parking available on Kapurthala Rd</li>
+                        <li class="flex items-center gap-3"><i class="ri-check-line text-emerald-400 text-xl"></i> Group-friendly & family safe</li>
+                    </ul>
+
+                    <div class="mt-10 flex flex-wrap gap-4">
+                        <a href="tel:+919914462959" class="inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition">
+                            <i class="ri-phone-fill"></i> Call to Book Room
+                        </a>
+                        <a href="#visit" class="inline-flex items-center gap-2 h-12 px-6 rounded-xl border border-white/15 hover:border-white/30 font-semibold">View Location</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Hours -->
+    <section id="about" class="max-w-7xl mx-auto px-6 lg:px-8 py-24">
+        <div class="grid lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2">
+                <div class="text-orange-400 font-semibold tracking-widest text-xs uppercase mb-3">About Crazy Bite</div>
+                <h2 class="font-display text-4xl text-white">Nakodar's Friendly Veg Spot</h2>
+                <p class="text-zinc-300 mt-4 leading-relaxed max-w-2xl">At Crazy Bite Restaurant & Rooms Nakodar, we believe great food should be available when you need it. Open daily 9 AM to 9 PM, and 24 hours on Sunday. Come for the unlimited thali, stay for the warm service.</p>
+                
+                <div class="mt-10 grid sm:grid-cols-3 gap-6">
+                    <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-6">
+                        <i class="ri-leaf-fill text-2xl text-emerald-400"></i>
+                        <h4 class="font-semibold text-white mt-3">Pure Veg</h4>
+                        <p class="text-sm text-zinc-400 mt-1">100% vegetarian kitchen, family-friendly.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-6">
+                        <i class="ri-group-fill text-2xl text-amber-400"></i>
+                        <h4 class="font-semibold text-white mt-3">Group Dining</h4>
+                        <p class="text-sm text-zinc-400 mt-1">Spacious seating, no wait, quick service.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-6">
+                        <i class="ri-wallet-3-fill text-2xl text-orange-400"></i>
+                        <h4 class="font-semibold text-white mt-3">Budget Friendly</h4>
+                        <p class="text-sm text-zinc-400 mt-1">Meals from ₹1-200 per person.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hours Card -->
+            <div class="rounded-[2rem] border border-orange-500/20 bg-gradient-to-b from-orange-500/10 to-transparent p-8">
+                <h3 class="font-display text-2xl text-white mb-6">Opening Hours</h3>
+                <ul id="hoursList" class="space-y-3 text-sm">
+                    <!-- JS inject -->
+                </ul>
+                <div class="mt-6 pt-6 border-t border-white/10 text-xs text-zinc-400">
+                    <p><i class="ri-information-line mr-1"></i> Hours may vary on festivals. Call to confirm.</p>
+                </div>
+                <a href="https://wa.me/919914462959" target="_blank" class="mt-6 w-full inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-black font-bold">
+                    <i class="ri-whatsapp-fill"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="border-t border-white/10 bg-white/[0.02] py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-end justify-between gap-6 mb-12">
+                <div>
+                    <div class="text-orange-400 font-semibold tracking-widest text-xs uppercase mb-3">Reviews</div>
+                    <h2 class="font-display text-4xl lg:text-5xl text-white">What People Say</h2>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 text-sm">
+                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10 font-semibold">3.2 ★</span>
+                    <span class="text-zinc-400">33 Google reviews</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-7">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line"></i>
+                    </div>
+                    <p class="text-zinc-200 leading-relaxed">"Good place for eating quality food"</p>
+                    <div class="mt-4 text-sm text-zinc-500">— Google review</div>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-7">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i class="ri-star-fill"></i><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i>
+                    </div>
+                    <p class="text-zinc-200 leading-relaxed">"Very very bad, very dirty, no original Bill, No Manner Staff and Owner"</p>
+                    <div class="mt-4 text-sm text-zinc-500">— Google review</div>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-7">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i class="ri-star-fill"></i><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i>
+                    </div>
+                    <p class="text-zinc-200 leading-relaxed">"There is no cleaning and it stinks too much"</p>
+                    <div class="mt-4 text-sm text-zinc-500">— Google review</div>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <a href="https://www.google.com/search?q=Crazy+Bite+Nakodar" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-orange-300 hover:text-orange-200">
+                    Rate & review on Google <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit / Map -->
+    <section id="visit" class="max-w-7xl mx-auto px-6 lg:px-8 py-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <div class="text-orange-400 font-semibold tracking-widest text-xs uppercase mb-3">Visit Us</div>
+                <h2 class="font-display text-4xl lg:text-5xl text-white">Find Us on Kapurthala Road</h2>
+                <p class="text-zinc-400 mt-4 max-w-xl">4FGC+XXJ, Kapurthala Rd, Amardas Colony, Nakodar, Punjab 144040 · 1.2 km from city center</p>
+
+                <div class="mt-8 space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <i class="ri-map-pin-2-fill text-2xl text-orange-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold text-white">Address</div>
+                            <div class="text-sm text-zinc-300">Dakhni Gate, Kapurthala Road, Nakodar, Jalandhar, Punjab</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <i class="ri-phone-fill text-2xl text-orange-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold text-white">Call / WhatsApp</div>
+                            <div class="text-sm text-zinc-300">099144 62959</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <i class="ri-time-fill text-2xl text-orange-400 mt-0.5"></i>
+                        <div>
+                            <div class="font-semibold text-white">Popular Times</div>
+                            <div class="text-sm text-zinc-300">Usually a little busy • No wait • Group-friendly dining</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=4FGC%2BXXJ%2C+Kapurthala+Rd%2C+Amardas+Colony%2C+Nakodar%2C+Punjab+144040" target="_blank" class="inline-flex items-center gap-2 h-12 px-5 rounded-xl bg-white text-black font-bold">
+                        <i class="ri-navigation-fill"></i> Directions
+                    </a>
+                    <a href="tel:+919914462959" class="inline-flex items-center gap-2 h-12 px-5 rounded-xl border border-white/15 hover:border-white/30 font-semibold">
+                        <i class="ri-phone-line"></i> Call
+                    </a>
+                    <button id="shareBtn" class="inline-flex items-center gap-2 h-12 px-5 rounded-xl border border-white/15 hover:border-white/30 font-semibold">
+                        <i class="ri-share-line"></i> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                <iframe
+                    src="https://www.google.com/maps?q=4FGC%2BXXJ%2C+Kapurthala+Rd%2C+Amardas+Colony%2C+Nakodar%2C+Punjab+144040&output=embed"
+                    width="100%" height="520" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section id="book" class="relative py-20">
+        <div class="absolute inset-0 bg-gradient-to-r from-orange-600 to-amber-500"></div>
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-display text-4xl lg:text-5xl text-black font-bold leading-tight">Book Your Table or Room Today</h2>
+                    <p class="mt-4 text-black/80 text-lg">Quick response on WhatsApp. Group bookings welcome.</p>
+                </div>
+                <form id="bookingForm" class="bg-black/90 rounded-[1.75rem] p-8 border border-black/20 shadow-2xl space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <input required name="name" placeholder="Your Name" class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/15 text-white placeholder-zinc-400 focus:outline-none focus:border-orange-400">
+                        <input required name="phone" placeholder="Phone / WhatsApp" class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/15 text-white placeholder-zinc-400 focus:outline-none focus:border-orange-400">
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <input type="date" name="date" class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/15 text-white focus:outline-none focus:border-orange-400">
+                        <input type="time" name="time" class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/15 text-white focus:outline-none focus:border-orange-400">
+                        <select name="guests" class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/15 text-white focus:outline-none focus:border-orange-400">
+                            <option class="bg-black">1-2 Guests</option>
+                            <option class="bg-black">3-4 Guests</option>
+                            <option class="bg-black">5-8 Guests</option>
+                            <option class="bg-black">Room Booking</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full h-13 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-black font-bold text-base hover:opacity-90 transition flex items-center justify-center gap-2">
+                        <i class="ri-send-plane-fill"></i> Send Booking Request
+                    </button>
+                    <p class="text-xs text-zinc-500 text-center">By submitting, you agree to be contacted via phone/WhatsApp.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#070709] py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center">
+                            <i class="ri-fire-fill text-xl text-black"></i>
+                        </div>
+                        <div class="font-display text-2xl">Crazy Bite</div>
+                    </div>
+                    <p class="text-zinc-400 max-w-md">Restaurant & Rooms in Nakodar. Pure veg, all you can eat, budget stays. Open daily 9AM-9PM, Sunday 24 hours.</p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <a href="https://wa.me/919914462959" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10"><i class="ri-whatsapp-line"></i></a>
+                        <a href="tel:+919914462959" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10"><i class="ri-phone-line"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10"><i class="ri-instagram-line"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-zinc-400">
+                        <li><a href="#menu" class="hover:text-orange-400">Menu</a></li>
+                        <li><a href="#rooms" class="hover:text-orange-400">Rooms</a></li>
+                        <li><a href="#reviews" class="hover:text-orange-400">Reviews</a></li>
+                        <li><a href="#visit" class="hover:text-orange-400">Location</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm text-zinc-400">
+                        <li>Kapurthala Rd, Nakodar</li>
+                        <li>Punjab 144040</li>
+                        <li>099144 62959</li>
+                        <li>Open: 9AM-9PM (Sun 24H)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-500">
+                <div>© <span id="year"></span> Crazy Bite Restaurant & Rooms. All rights reserved.</div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:text-zinc-300">Privacy</a>
+                    <a href="#" class="hover:text-zinc-300">Terms</a>
+                    <span>Made with ❤️ in Nakodar</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden">
+        <div class="px-5 py-3 rounded-2xl bg-white text-black font-semibold shadow-2xl flex items-center gap-2">
+            <i class="ri-check-line text-emerald-600 text-xl"></i>
+            <span id="toastMsg">Booking request sent!</span>
+        </div>
+    </div>
+
+<script>
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hours
+    const hours = [
+        { day: 'Monday', time: '9 AM – 9 PM' },
+        { day: 'Tuesday', time: '9 AM – 9 PM' },
+        { day: 'Wednesday', time: '9 AM – 9 PM' },
+        { day: 'Thursday', time: '9 AM – 9 PM' },
+        { day: 'Friday', time: '9 AM – 9 PM' },
+        { day: 'Saturday', time: '9 AM – 9 PM' },
+        { day: 'Sunday', time: 'Open 24 Hours' },
+    ];
+    const todayIdx = (new Date().getDay() + 6) % 7; // Monday=0
+    const hoursList = document.getElementById('hoursList');
+    hours.forEach((h,i)=>{
+        const li = document.createElement('li');
+        li.className = `flex items-center justify-between p-3 rounded-xl ${i===todayIdx ? 'bg-orange-500/15 border border-orange-500/30' : 'bg-white/5 border border-white/10'}`;
+        li.innerHTML = `<span class="font-medium ${i===todayIdx ? 'text-orange-300' : 'text-white'}">${h.day}</span><span class="text-zinc-300">${h.time}</span>`;
+        hoursList.appendChild(li);
+    });
+
+    // Menu data
+    const menuItems = [
+        { name: 'Unlimited Veg Thali', price: '₹149', tag: 'thali', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop', desc: 'Dal, 2 sabzi, roti, rice, salad, pickle, sweet' },
+        { name: 'Special Maharaja Thali', price: '₹199', tag: 'thali', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop', desc: 'Paneer, dal makhani, 3 roti, jeera rice, raita' },
+        { name: 'Chole Bhature', price: '₹90', tag: 'street', img: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?q=80&w=800&auto=format&fit=crop', desc: 'Fluffy bhature with spicy chole' },
+        { name: 'Pav Bhaji', price: '₹80', tag: 'street', img: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?q=80&w=800&auto=format&fit=crop', desc: 'Buttery bhaji with 2 pav' },
+        { name: 'Veg Hakka Noodles', price: '₹120', tag: 'chinese', img: 'https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=800&auto=format&fit=crop', desc: 'Wok tossed with veggies' },
+        { name: 'Manchurian Dry', price: '₹130', tag: 'chinese', img: 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?q=80&w=800&auto=format&fit=crop', desc: 'Crispy veg balls in spicy sauce' },
+        { name: 'Masala Dosa', price: '₹110', tag: 'street', img: 'https://images.unsplash.com/photo-1630383249896-424e482df921?q=80&w=800&auto=format&fit=crop', desc: 'Crispy dosa with aloo masala' },
+        { name: 'Paneer Tikka', price: '₹180', tag: 'thali', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=800&auto=format&fit=crop', desc: 'Tandoori paneer with mint chutney' },
+        { name: 'Veg Fried Rice', price: '₹110', tag: 'chinese', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=800&auto=format&fit=crop', desc: 'Classic Indo-Chinese' },
+    ];
+    const menuGrid = document.getElementById('menuGrid');
+    function renderMenu(filter='all'){
+        menuGrid.innerHTML = '';
+        menuItems.filter(it => filter==='all' || it.tag===filter).forEach(it=>{
+            const card = document.createElement('article');
+            card.className = 'menu-card group rounded-[1.75rem] overflow-hidden border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent hover:border-orange-500/40 transition';
+            card.innerHTML = `
+                <div class="relative h-52 overflow-hidden">
+                    <img src="${it.img}" alt="${it.name}" class="menu-img w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 glass text-[11px] font-bold uppercase tracking-wide border border-white/10">${it.tag}</span>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-amber-400 text-black font-bold text-sm">${it.price}</span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg text-white">${it.name}</h3>
+                    <p class="text-sm text-zinc-400 mt-1">${it.desc}</p>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xs text-zinc-500">Pure Veg</span>
+                        <button class="text-sm font-semibold text-orange-300 hover:text-orange-200">Add +</button>
+                    </div>
+                </div>
+            `;
+            menuGrid.appendChild(card);
+        });
+    }
+    renderMenu();
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+            document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('bg-white','text-black'));
+            btn.classList.add('bg-white','text-black');
+            renderMenu(btn.dataset.filter);
+        });
+    });
+
+    // Booking form
+    const form = document.getElementById('bookingForm');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    function showToast(msg){
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(()=> toast.classList.add('hidden'), 3000);
+    }
+    form?.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        const text = `Hi Crazy Bite, I want to book: Name: ${data.name}, Phone: ${data.phone}, Date: ${data.date}, Time: ${data.time}, Guests: ${data.guests}`;
+        window.open(`https://wa.me/919914462959?text=${encodeURIComponent(text)}`, '_blank');
+        showToast('Opening WhatsApp...');
+        form.reset();
+    });
+
+    // Share
+    document.getElementById('shareBtn')?.addEventListener('click', async ()=>{
+        const shareData = {
+            title: 'Crazy Bite | Restaurant & Rooms Nakodar',
+            text: 'All you can eat veg thali & cozy rooms in Nakodar!',
+            url: window.location.href
+        };
+        if(navigator.share){
+            try{ await navigator.share(shareData);}catch{}
+        } else {
+            navigator.clipboard.writeText(window.location.href);
+            showToast('Link copied to clipboard!');
+        }
+    });
+
+    // Theme toggle (light/dark demo)
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = true;
+    themeToggle?.addEventListener('click', ()=>{
+        dark = !dark;
+        document.body.classList.toggle('bg-white');
+        document.body.classList.toggle('text-black');
+        showToast(dark ? 'Dark mode' : 'Light mode');
+    });
+</script>
+</body>
+</html>
